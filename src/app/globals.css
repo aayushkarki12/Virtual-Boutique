@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-display: var(--font-marcellus);
+  --font-sans: var(--font-instrument);
+}
+@theme {
+  --color-ivory: #f7f1e7;
+  --color-plaster: #eadfce;
+  --color-linen: #dccbb2;
+  --color-champagne: #c9ad7f;
+  --color-brass: #8c6530;
+  --color-walnut: #5b3c28;
+  --color-espresso: #241710;
+  --color-ink: #2c1d14;
+  --color-stone: #6f5d4e;
+  --color-garnet: #8e2f2c;
+  --color-moss: #47603a;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+  button, [role='button'], select, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  .page-title { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.6rem;
+    border: 1px solid var(--color-espresso); border-radius: 3px; background: var(--color-espresso); color: var(--color-ivory);
+    font-weight: 500; transition: background .25s, color .25s, border-color .25s;
+  }
+  .btn:hover:not(:disabled) { background: var(--color-walnut); border-color: var(--color-walnut); }
+  .btn:disabled { opacity: .5; }
+  .btn-quiet { background: transparent; color: var(--color-ink); border-color: rgb(44 29 20 / .35); }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-espresso); border-color: var(--color-espresso); color: var(--color-ivory); }
+  .btn-small { min-height: 38px; padding: .4rem 1rem; font-size: .875rem; }
+  .field { display: block; }
+  .field > span { display: block; margin-bottom: .4rem; font-size: .9rem; color: var(--color-stone); }
+  .input {
+    width: 100%; min-height: 48px; padding: .65rem .9rem; border: 1px solid rgb(44 29 20 / .28); border-radius: 3px; background: #fffdf9; color: var(--color-ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .input:focus { outline: none; border-color: var(--color-brass); box-shadow: 0 0 0 3px rgb(140 101 48 / .18); }
+  .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .link:hover { color: var(--color-brass); }
+  .card { background: #fffdf9; border: 1px solid rgb(44 29 20 / .12); border-radius: 4px; }
+  .table { width: 100%; text-align: left; font-size: .925rem; }
+  .table th { padding: .75rem 1rem .75rem 0; font-weight: 500; color: var(--color-stone); white-space: nowrap; }
+  .table td { padding: .9rem 1rem .9rem 0; border-top: 1px solid rgb(44 29 20 / .12); vertical-align: top; }
+}
+
+/* A lit alcove: warm light from above, a shelf under the product. */
+.alcove {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 1 / 1.08; padding: 14% 12% 9.5%; overflow: hidden; border-radius: 3px;
+  background: radial-gradient(90% 65% at 50% 0%, #fff6e2 0%, rgb(255 246 226 / 0) 70%), linear-gradient(#e6d6bd, #d3bd9d);
+}
+.alcove::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 9.5%; background: linear-gradient(#7a5235, #55361f); box-shadow: 0 -10px 22px rgb(70 40 15 / .2);
+}
+.alcove img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 5px rgb(50 28 10 / .32)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.alcove.hanging img { object-position: center; }
+a:hover > .alcove img { transform: translateY(-6px) scale(1.03); }
+
+.toast { background: var(--color-espresso); color: var(--color-ivory); border-radius: 4px; padding: .8rem 1.1rem; box-shadow: 0 12px 34px rgb(30 15 5 / .32); }
+.toast.is-error { background: var(--color-garnet); }
+
+.skeleton { background: linear-gradient(100deg, #e9dcc8 40%, #f5ecdd 50%, #e9dcc8 60%) 0 / 200% 100%; animation: shimmer 1.4s infinite linear; border-radius: 3px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .alcove img { transition: none; }
+}
